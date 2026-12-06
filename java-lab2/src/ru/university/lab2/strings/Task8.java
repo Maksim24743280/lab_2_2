@@ -1,82 +1,81 @@
 package ru.university.lab2.strings;
 
+import java.util.Scanner;
+import ru.university.lab2.arrays.Task5;
+import ru.university.lab2.arrays.Task6;
 import ru.university.lab2.numbers.Task1;
 import ru.university.lab2.numbers.Task2;
 import ru.university.lab2.numbers.Task3;
 import ru.university.lab2.numbers.Task7;
-import ru.university.lab2.arrays.Task5;
-import ru.university.lab2.arrays.Task6;
-
-import java.util.Scanner;
 
 public class Task8 {
-
-    // Текстовый блок с меню (Java 15+)
-    private static final String MENU_TEXT = """
-            ╔══════════════════════════════════════╗
-                   ЛАБОРАТОРНАЯ РАБОТА №2         ║
-            ╠══════════════════════════════════════╣
-            ║  1. Целочисленные ловушки            ║
-            ║  2. Вещественная арифметика          ║
-            ║  3. Побитовые операции               ║
-            ║  4. Обработка текста                 ║
-            ║  5. Одномерные массивы               ║
-            ║  6. Многомерные массивы              ║
-            ║  7. Методы и передача аргументов     ║
-            ║  0. Выход                            ║
-            ╚══════════════════════════════════════╝
+    private static final String HELP_TEXT = """
+            ==================================================
+            СПРАВКА ПО ЛАБОРАТОРНОЙ РАБОТЕ №1 (JDK 25)
+            Выберите номер задания от 1 до 7 для запуска демонстрации
+            всех его подпунктов, либо введите 0 для выхода из программы.
+            Доступные разделы:
+              1 — Целочисленные ловушки и переполнение
+              2 — Вещественная арифметика (IEEE 754)
+              3 — Побитовые операции и сдвиги
+              4 — Обработка текста (String и char[])
+              5 — Одномерные массивы и ручная сортировка
+              6 — Многомерные массивы (матрицы)
+              7 — Перегрузка методов, varargs и рекурсия
+              0 — Выход
+            ==================================================
             """;
 
     public void run() {
         Scanner scanner = new Scanner(System.in);
-        String choice;
+        int choice = -1;
 
-        System.out.println(MENU_TEXT);
+        do {
+            System.out.println("\n" + HELP_TEXT);
+            System.out.print("Введите номер задания (0-7): ");
 
-        while (true) {
-            System.out.print("Выберите задание (0-7): ");
-            choice = scanner.nextLine().trim();
-
-            switch (choice) {
-                case "1" -> {
-                    System.out.println("\n--- Задание 1: Целочисленные ловушки ---");
-                    new Task1().run();
-                }
-                case "2" -> {
-                    System.out.println("\n--- Задание 2: Вещественная арифметика ---");
-                    new Task2().run();
-                }
-                case "3" -> {
-                    System.out.println("\n--- Задание 3: Побитовые операции ---");
-                    new Task3().run();
-                }
-                case "4" -> {
-                    System.out.println("\n--- Задание 4: Обработка текста ---");
-                    new Task4().run();
-                }
-                case "5" -> {
-                    System.out.println("\n--- Задание 5: Одномерные массивы ---");
-                    new Task5().run();
-                }
-                case "6" -> {
-                    System.out.println("\n--- Задание 6: Многомерные массивы ---");
-                    new Task6().run();
-                }
-                case "7" -> {
-                    System.out.println("\n--- Задание 7: Методы и аргументы ---");
-                    new Task7().run();
-                }
-                case "0" -> {
-                    System.out.println("Выход из программы. До свидания!");
-                    scanner.close();
-                    return;
-                }
-                default -> {
-                    System.out.println("Неверный ввод. Пожалуйста, выберите число от 0 до 7.");
-                    // Программа не падает, цикл продолжается
-                }
+            if (!scanner.hasNextInt()) {
+                String invalidInput = scanner.next();
+                System.out.println("Ошибка ввода: \"" + invalidInput + "\" не является числом. Введите цифру от 0 до 7.");
+                continue;
             }
-            System.out.println();
-        }
+
+            choice = scanner.nextInt();
+
+            String statusMessage = switch (choice) {
+                case 1 -> {
+                    new Task1().run();
+                    yield "Задание №1 успешно выполнено.";
+                }
+                case 2 -> {
+                    new Task2().run();
+                    yield "Задание №2 успешно выполнено.";
+                }
+                case 3 -> {
+                    new Task3().run();
+                    yield "Задание №3 успешно выполнено.";
+                }
+                case 4 -> {
+                    new Task4().run();
+                    yield "Задание №4 успешно выполнено.";
+                }
+                case 5 -> {
+                    new Task5().run();
+                    yield "Задание №5 успешно выполнено.";
+                }
+                case 6 -> {
+                    new Task6().run();
+                    yield "Задание №6 успешно выполнено.";
+                }
+                case 7 -> {
+                    new Task7().run();
+                    yield "Задание №7 успешно выполнено.";
+                }
+                case 0 -> "Завершение работы программы. До свидания!";
+                default -> "Число вне диапазона! Пожалуйста, выберите от 0 до 7.";
+            };
+
+            System.out.println(statusMessage);
+        } while (choice != 0);
     }
 }
