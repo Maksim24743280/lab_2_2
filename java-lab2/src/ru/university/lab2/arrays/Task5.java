@@ -3,132 +3,90 @@ package ru.university.lab2.arrays;
 import java.util.Arrays;
 
 public class Task5 {
-
     public void run() {
-        subtask1();
-        subtask2();
-        subtask3();
-        subtask4();
+        int[] numbers = subtask1CreateRandomArray(10);
+        subtask2Stats(numbers);
+        subtask3SortManual(numbers);
+        subtask4CompareArrays();
     }
 
-    // 1. Заполнение массива из 15 случайных чисел
-    private void subtask1() {
+    private int[] subtask1CreateRandomArray(int size) {
         System.out.println("=== Подзадача 1: Случайный массив ===");
-        int[] arr = new int[15];
-        for (int i = 0; i < arr.length; i++) {
-            arr[i] = (int) (Math.random() * 100); // числа от 0 до 99
+        int[] array = new int[size];
+        for (int i = 0; i < array.length; i++) {
+            array[i] = (int) (Math.random() * 100);
         }
-        System.out.println("Массив: " + arrayToString(arr));
-        System.out.println();
+        System.out.println("Сгенерированный массив: " + arrayToString(array));
+        return array;
     }
 
-    // 2. Аналог Arrays: min, max, среднее арифметическое
-    private void subtask2() {
-        System.out.println("=== Подзадача 2: Min, Max, Среднее ===");
-        int[] arr = {23, 45, 12, 67, 34, 89, 2, 56, 78, 11};
-        System.out.println("Массив: " + arrayToString(arr));
-        System.out.println("Min: " + findMin(arr));
-        System.out.println("Max: " + findMax(arr));
-        System.out.println("Среднее: " + findAverage(arr));
-        System.out.println();
-    }
+    private void subtask2Stats(int[] array) {
+        System.out.println("\n=== Подзадача 2: Минимум, максимум и среднее ===");
+        int min = array[0];
+        int max = array[0];
+        long sum = 0;
 
-    private int findMin(int[] arr) {
-        int min = arr[0];
-        for (int i = 1; i < arr.length; i++) {
-            if (arr[i] < min) min = arr[i];
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] < min) {
+                min = array[i];
+            }
+            if (array[i] > max) {
+                max = array[i];
+            }
+            sum += array[i];
         }
-        return min;
+
+        double average = (double) sum / array.length;
+        System.out.println("Минимум: " + min);
+        System.out.println("Максимум: " + max);
+        System.out.println("Среднее арифметическое: " + average);
     }
 
-    private int findMax(int[] arr) {
-        int max = arr[0];
-        for (int i = 1; i < arr.length; i++) {
-            if (arr[i] > max) max = arr[i];
+    private void subtask3SortManual(int[] original) {
+        System.out.println("\n=== Подзадача 3: Ручная сортировка выбором (Selection Sort) ===");
+        int[] copy = new int[original.length];
+        for (int i = 0; i < original.length; i++) {
+            copy[i] = original[i];
         }
-        return max;
-    }
 
-    private double findAverage(int[] arr) {
-        int sum = 0;
-        for (int v : arr) sum += v;
-        return (double) sum / arr.length;
-    }
+        System.out.println("До сортировки:    " + arrayToString(copy));
 
-    // 3. Сортировка выбором с выводом после каждого шага
-    private void subtask3() {
-        System.out.println("=== Подзадача 3: Сортировка выбором ===");
-        int[] arr = {64, 25, 12, 22, 11};
-        System.out.println("Исходный массив: " + arrayToString(arr));
-
-        selectionSort(arr);
-
-        // Проверка через Arrays.sort
-        int[] original = {64, 25, 12, 22, 11};
-        Arrays.sort(original);
-        System.out.println("Arrays.sort результат: " + arrayToString(original));
-        // Комментарий: Arrays.sort использует Dual-Pivot Quicksort (O(n log n)),
-        // сортировка выбором — O(n²). Arrays.sort значительно быстрее на больших массивах.
-        System.out.println();
-    }
-
-    private void selectionSort(int[] arr) {
-        int n = arr.length;
-        for (int i = 0; i < n - 1; i++) {
-            int minIdx = i;
-            for (int j = i + 1; j < n; j++) {
-                if (arr[j] < arr[minIdx]) {
-                    minIdx = j;
+        for (int i = 0; i < copy.length - 1; i++) {
+            int minIndex = i;
+            for (int j = i + 1; j < copy.length; j++) {
+                if (copy[j] < copy[minIndex]) {
+                    minIndex = j;
                 }
             }
-            // Обмен
-            int tmp = arr[i];
-            arr[i] = arr[minIdx];
-            arr[minIdx] = tmp;
-            System.out.println("Шаг " + (i + 1) + ": " + arrayToString(arr));
+            if (minIndex != i) {
+                int temp = copy[i];
+                copy[i] = copy[minIndex];
+                copy[minIndex] = temp;
+            }
         }
+
+        System.out.println("После сортировки: " + arrayToString(copy));
     }
 
-    // 4. Разница между arr1 = arr2, arr1.equals(arr2), Arrays.equals(arr1, arr2)
-    private void subtask4() {
-        System.out.println("=== Подзадача 4: Сравнение массивов ===");
+    private void subtask4CompareArrays() {
+        System.out.println("\n=== Подзадача 4: Сравнение и присваивание массивов ===");
         int[] arr1 = {1, 2, 3};
         int[] arr2 = {1, 2, 3};
-        int[] arr3 = arr1; // arr3 ссылается на тот же объект
 
-        System.out.println("arr1 = " + arrayToString(arr1));
-        System.out.println("arr2 = " + arrayToString(arr2));
-        System.out.println("arr3 = arr1 (та же ссылка)");
+        System.out.println("arr1.equals(arr2) -> " + arr1.equals(arr2) + " (сравниваются ссылки разных объектов -> false)");
+        System.out.println("Arrays.equals(arr1, arr2) -> " + Arrays.equals(arr1, arr2) + " (сравнивается содержимое -> true)");
 
-        // arr1 = arr2 — это присваивание ссылки, arr1 теперь указывает на arr2
-        // Но здесь мы просто сравниваем:
-        System.out.println("arr1 == arr2 (сравнение ссылок): " + (arr1 == arr2));
-        // false — разные объекты в памяти
-
-        System.out.println("arr1 == arr3 (та же ссылка): " + (arr1 == arr3));
-        // true — arr3 и arr1 указывают на один объект
-
-        // .equals() для массивов — это наследованный метод Object, сравнивает ссылки
-        System.out.println("arr1.equals(arr2): " + arr1.equals(arr2));
-        // false — метод equals() у массивов не переопределён, сравнивает ссылки
-
-        // Arrays.equals() — сравнивает содержимое поэлементно
-        System.out.println("Arrays.equals(arr1, arr2): " + Arrays.equals(arr1, arr2));
-        // true — содержимое одинаковое
-
-        System.out.println();
-        System.out.println("Вывод:");
-        System.out.println("  arr1 = arr2 → присваивание ссылки (arr1 указывает на arr2)");
-        System.out.println("  arr1.equals(arr2) → сравнение ссылок (как ==), false для разных объектов");
-        System.out.println("  Arrays.equals(arr1, arr2) → поэлементное сравнение содержимого, true");
-        System.out.println();
+        arr1 = arr2;
+        System.out.println("После arr1 = arr2: arr1 == arr2 -> " + (arr1 == arr2) + " (обе ссылки ведут на один объект)");
     }
 
-    private String arrayToString(int[] arr) {
+    private String arrayToString(int[] array) {
         StringBuilder sb = new StringBuilder("[");
-        for (int i = 0; i < arr.length; i++) {
-            sb.append(arr[i]);
-            if (i < arr.length - 1) sb.append(", ");
+        for (int i = 0; i < array.length; i++) {
+            sb.append(array[i]);
+            if (i < array.length - 1) {
+                sb.append(", ");
+            }
         }
         sb.append("]");
         return sb.toString();
