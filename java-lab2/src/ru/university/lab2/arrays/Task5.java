@@ -43,7 +43,7 @@ public class Task5 {
     }
 
     private void subtask3SortManual(int[] original) {
-        System.out.println("\n=== Подзадача 3: Ручная сортировка выбором (Selection Sort) ===");
+        System.out.println("\n=== Подзадача 3: Ручная сортировка выбором ===");
         int[] copy = new int[original.length];
         for (int i = 0; i < original.length; i++) {
             copy[i] = original[i];
@@ -51,6 +51,7 @@ public class Task5 {
 
         System.out.println("До сортировки:    " + arrayToString(copy));
 
+        //Выбран алгоритм сортировки выбором (Selection Sort) со сложностью O(N^2) по времени и O(1) по памяти
         for (int i = 0; i < copy.length - 1; i++) {
             int minIndex = i;
             for (int j = i + 1; j < copy.length; j++) {
@@ -73,11 +74,14 @@ public class Task5 {
         int[] arr1 = {1, 2, 3};
         int[] arr2 = {1, 2, 3};
 
-        System.out.println("arr1.equals(arr2) -> " + arr1.equals(arr2) + " (сравниваются ссылки разных объектов -> false)");
-        System.out.println("Arrays.equals(arr1, arr2) -> " + Arrays.equals(arr1, arr2) + " (сравнивается содержимое -> true)");
+        //arr1.equals(arr2) сравнивает ссылки объектов как оператор == и возвращает false для двух разных массивов
+        System.out.println("arr1.equals(arr2) -> " + arr1.equals(arr2));
+        //Arrays.equals(arr1, arr2) сравнивает длины и содержимое массивов поэлементно и возвращает true
+        System.out.println("Arrays.equals(arr1, arr2) -> " + Arrays.equals(arr1, arr2));
 
+        //arr1 = arr2 копирует ссылку: теперь обе переменные указывают на один и тот же массив в памяти
         arr1 = arr2;
-        System.out.println("После arr1 = arr2: arr1 == arr2 -> " + (arr1 == arr2) + " (обе ссылки ведут на один объект)");
+        System.out.println("После arr1 = arr2: arr1 == arr2 -> " + (arr1 == arr2));
     }
 
     private String arrayToString(int[] array) {
